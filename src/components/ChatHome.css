@@ -1,0 +1,3386 @@
+
+/* ==================================================
+   FRIGATE - CHAT PRINCIPAL
+   Ocean UI / Light and Dark themes
+================================================== */
+
+/* ==================================================
+   1. VARIÁVEIS E CONFIGURAÇÃO GERAL
+================================================== */
+
+.chat-home {
+  --bg: #071b2c;
+  --bg-soft: #0a2438;
+
+  --sidebar: rgba(9, 31, 49, 0.97);
+  --panel: #102d43;
+  --panel-secondary: #153951;
+  --panel-hover: #1a465f;
+
+  --border: rgba(115, 177, 201, 0.15);
+  --border-strong: rgba(70, 183, 208, 0.32);
+
+  --text: #eaf7fc;
+  --muted: #91aabb;
+  --muted-strong: #b6cbd7;
+
+  --accent: #35c1d4;
+  --accent-light: #71dce7;
+  --accent-dark: #087fa3;
+
+  --button: #087fa3;
+  --button-hover: #0b97b9;
+
+  --user-message: #115b78;
+  --assistant-message: #112f46;
+
+  --danger: #ed7883;
+  --success: #48c99b;
+
+  --shadow:
+    0 12px 35px rgba(0, 0, 0, 0.16);
+
+  --soft-shadow:
+    0 5px 18px rgba(0, 0, 0, 0.10);
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  min-height: 500px;
+
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+
+  overflow: hidden;
+
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(22, 111, 143, 0.10),
+      transparent 38%
+    ),
+    var(--bg);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+.chat-home *,
+.chat-home *::before,
+.chat-home *::after {
+  box-sizing: border-box;
+}
+
+.chat-home button,
+.chat-home textarea,
+.chat-home select {
+  font: inherit;
+}
+
+.chat-home button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==================================================
+   2. TEMA CLARO
+================================================== */
+
+.chat-home.theme-light {
+  --bg: #edf5f8;
+  --bg-soft: #e6f1f5;
+
+  --sidebar: rgba(250, 253, 254, 0.97);
+  --panel: #ffffff;
+  --panel-secondary: #edf6f9;
+  --panel-hover: #e2f2f6;
+
+  --border: rgba(24, 89, 115, 0.12);
+  --border-strong: rgba(8, 127, 163, 0.28);
+
+  --text: #102f45;
+  --muted: #718a9b;
+  --muted-strong: #4f6b7d;
+
+  --accent: #087fa3;
+  --accent-light: #26b6cc;
+  --accent-dark: #075b7b;
+
+  --button: #087fa3;
+  --button-hover: #066b8c;
+
+  --user-message: #d8f0f5;
+  --assistant-message: #ffffff;
+
+  --danger: #d94b59;
+  --success: #15976d;
+
+  --shadow:
+    0 12px 35px rgba(22, 74, 96, 0.08);
+
+  --soft-shadow:
+    0 5px 18px rgba(22, 74, 96, 0.055);
+
+  background:
+    radial-gradient(
+      ellipse at 75% 0%,
+      rgba(38, 182, 204, 0.09),
+      transparent 38%
+    ),
+    var(--bg);
+}
+
+/* ==================================================
+   3. BARRA LATERAL
+================================================== */
+
+.chat-sidebar {
+  position: relative;
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 23px 16px 17px;
+
+  overflow: hidden;
+
+  background: var(--sidebar);
+
+  border-right: 1px solid var(--border);
+
+  box-shadow: 5px 0 25px rgba(0, 0, 0, 0.035);
+}
+
+/* brilho discreto no menu */
+
+.chat-sidebar::before {
+  content: "";
+
+  position: absolute;
+
+  top: -160px;
+  left: -150px;
+
+  width: 330px;
+  height: 330px;
+
+  border-radius: 50%;
+
+  background: rgba(38, 182, 204, 0.055);
+
+  filter: blur(35px);
+
+  pointer-events: none;
+}
+
+/* ==================================================
+   4. MARCA DO FRIGATE
+================================================== */
+
+.chat-brand {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 29px;
+  padding: 0 5px;
+}
+
+.chat-brand-icon {
+  width: 43px;
+  height: 43px;
+
+  flex: 0 0 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(75, 206, 222, 0.25);
+  border-radius: 14px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #0b3855,
+    #087fa3
+  );
+
+  box-shadow:
+    0 5px 15px rgba(8, 127, 163, 0.20),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+  font-size: 0;
+}
+
+.chat-brand-icon img {
+  display: block;
+
+  width: 72%;
+  height: 72%;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+}
+
+.chat-brand-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.chat-brand strong {
+  display: block;
+
+  color: var(--text);
+
+  font-size: 17px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.chat-brand small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* ==================================================
+   5. BOTÃO DE NOVA CONVERSA
+================================================== */
+
+.new-chat-button {
+  position: relative;
+  z-index: 1;
+
+  width: 100%;
+  min-height: 45px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 0 13px;
+
+  border: 1px solid rgba(97, 211, 226, 0.24);
+  border-radius: 11px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    105deg,
+    #075b7b,
+    #087fa3 65%,
+    #159bb4
+  );
+
+  box-shadow:
+    0 5px 16px rgba(8, 127, 163, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.new-chat-button:hover {
+  filter: brightness(1.12);
+
+  box-shadow:
+    0 8px 22px rgba(8, 127, 163, 0.23),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  transform: translateY(-2px);
+}
+
+.new-chat-button:active {
+  transform: scale(0.98);
+}
+
+.new-chat-button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 19px;
+  line-height: 1;
+}
+
+/* ==================================================
+   6. HISTÓRICO
+================================================== */
+
+.chat-history {
+  position: relative;
+  z-index: 1;
+
+  flex: 1;
+  min-height: 0;
+
+  margin-top: 30px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 164, 190, 0.35) transparent;
+}
+
+.chat-history::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: rgba(80, 164, 190, 0.30);
+}
+
+.chat-section-title {
+  display: block;
+
+  margin-bottom: 13px;
+  padding: 0 7px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.conversation-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+/* ==================================================
+   7. CONVERSAS
+================================================== */
+
+.conversation-item {
+  width: 100%;
+  min-height: 41px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 9px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  color: var(--muted);
+  background: transparent;
+
+  text-align: left;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.conversation-item:hover,
+.conversation-item.active {
+  color: var(--text);
+
+  background: var(--panel-secondary);
+}
+
+.conversation-item.active {
+  border-color: var(--border);
+}
+
+.conversation-title {
+  min-width: 0;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* linha com botão de excluir */
+
+.conversation-row {
+  min-width: 0;
+
+  display: flex;
+  align-items: center;
+
+  gap: 3px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.conversation-row.active {
+  border-color: var(--border);
+
+  background: var(--panel-secondary);
+}
+
+.conversation-row .conversation-item {
+  min-width: 0;
+  width: auto;
+  flex: 1;
+
+  border: 0;
+  background: transparent;
+}
+
+.conversation-row:hover .conversation-item,
+.conversation-row.active .conversation-item {
+  color: var(--text);
+}
+
+.conversation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  color: var(--muted);
+}
+
+/* excluir conversa */
+
+.delete-conversation-button {
+  width: 28px;
+  height: 28px;
+
+  flex: 0 0 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-right: 5px;
+
+  border: 0;
+  border-radius: 7px;
+
+  color: var(--muted);
+  background: transparent;
+
+  font-size: 18px;
+
+  cursor: pointer;
+
+  opacity: 0;
+
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.conversation-row:hover .delete-conversation-button,
+.conversation-row:focus-within .delete-conversation-button {
+  opacity: 1;
+}
+
+.delete-conversation-button:hover {
+  color: var(--danger);
+
+  background: rgba(237, 120, 131, 0.12);
+}
+
+.history-empty,
+.history-notice {
+  padding: 0 7px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.history-notice {
+  margin-top: 11px;
+}
+
+/* ==================================================
+   8. PARTE INFERIOR DA BARRA LATERAL
+================================================== */
+
+.chat-sidebar-bottom {
+  position: relative;
+  z-index: 1;
+
+  padding-top: 15px;
+
+  border-top: 1px solid var(--border);
+}
+
+.chat-user-profile {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  min-width: 0;
+
+  margin-bottom: 13px;
+}
+
+.chat-user-avatar {
+  width: 37px;
+  height: 37px;
+
+  flex: 0 0 37px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #087fa3,
+    #0b4868
+  );
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.chat-user-info {
+  min-width: 0;
+}
+
+.chat-user-info strong,
+.chat-user-info small {
+  display: block;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-user-info strong {
+  color: var(--text);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.chat-user-info small {
+  margin-top: 4px;
+
+  color: var(--muted);
+
+  font-size: 9px;
+}
+
+.sidebar-action {
+  width: 100%;
+  min-height: 37px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 9px 10px;
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  color: var(--muted);
+  background: transparent;
+
+  text-align: left;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sidebar-action:hover {
+  color: var(--text);
+
+  border-color: var(--border);
+
+  background: var(--panel-secondary);
+}
+
+.memory-action {
+  margin-bottom: 5px;
+}
+
+.logout-action {
+  margin-top: 3px;
+}
+
+.voice-mode-launch {
+  margin-bottom: 5px;
+}
+
+.voice-mode-launch.active {
+  color: var(--accent);
+
+  border-color: var(--border-strong);
+
+  background: var(--panel-secondary);
+}
+
+/* ==================================================
+   9. ÁREA PRINCIPAL
+================================================== */
+
+.chat-main {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    25px
+    clamp(20px, 4.5vw, 62px)
+    18px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 55% 0%,
+      rgba(24, 110, 141, 0.07),
+      transparent 48%
+    );
+}
+
+.chat-home.theme-light .chat-main {
+  background:
+    radial-gradient(
+      ellipse at 55% 0%,
+      rgba(38, 182, 204, 0.07),
+      transparent 48%
+    );
+}
+
+/* ==================================================
+   10. CABEÇALHO
+================================================== */
+
+.chat-topbar {
+  width: 100%;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-eyebrow {
+  color: var(--accent);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.chat-topbar h1 {
+  margin: 6px 0 0;
+
+  color: var(--text);
+
+  font-size: 24px;
+  font-weight: 750;
+
+  letter-spacing: -0.6px;
+}
+
+/* status */
+
+.chat-status {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  flex: 0 0 auto;
+
+  padding: 8px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  color: var(--muted);
+
+  background: var(--panel);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.chat-status span {
+  width: 7px;
+  height: 7px;
+
+  flex: 0 0 7px;
+
+  border-radius: 50%;
+
+  background: var(--success);
+
+  box-shadow: 0 0 9px rgba(72, 201, 155, 0.45);
+}
+
+/* botões do cabeçalho */
+
+.chat-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: 9px;
+}
+
+.mini-player-launch,
+.voice-topbar-launch {
+  min-height: 37px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 13px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+
+  color: var(--text);
+  background: var(--panel);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mini-player-launch:hover,
+.voice-topbar-launch:hover {
+  color: var(--accent-light);
+
+  border-color: var(--accent);
+
+  background: var(--panel-secondary);
+
+  transform: translateY(-1px);
+}
+
+.chat-home.theme-light .mini-player-launch,
+.chat-home.theme-light .voice-topbar-launch {
+  color: var(--accent-dark);
+}
+
+/* ==================================================
+   11. ÁREA DE MENSAGENS
+================================================== */
+
+.chat-messages-area {
+  width: 100%;
+  max-width: 930px;
+
+  flex: 1;
+  min-height: 0;
+
+  align-self: center;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px 5px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scroll-behavior: smooth;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(80, 164, 190, 0.3) transparent;
+}
+
+.chat-messages-area::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-messages-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages-area::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+
+  background: rgba(80, 164, 190, 0.3);
+}
+
+/* ==================================================
+   12. BOAS-VINDAS
+================================================== */
+
+.chat-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 22px 10px 35px;
+
+  text-align: center;
+
+  animation: frigate-enter 0.55s ease both;
+}
+
+.chat-welcome-anchor {
+  width: 78px;
+  height: 78px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 19px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(64, 205, 221, 0.3);
+  border-radius: 24px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #0b3855,
+    #087fa3
+  );
+
+  box-shadow:
+    0 9px 27px rgba(8, 127, 163, 0.22),
+    0 0 0 8px rgba(38, 182, 204, 0.055);
+
+  font-size: 0;
+
+  animation: welcome-float 4s ease-in-out infinite;
+}
+
+.chat-welcome-anchor img {
+  width: 65%;
+  height: 65%;
+
+  display: block;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+}
+
+.chat-welcome-anchor svg {
+  width: 40px;
+  height: 40px;
+}
+
+.chat-welcome h2 {
+  margin: 7px 0 9px;
+
+  color: var(--text);
+
+  font-size: 25px;
+  font-weight: 750;
+
+  letter-spacing: -0.6px;
+}
+
+.chat-welcome p {
+  max-width: 440px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* especialidades */
+
+.chat-specialties {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 22px;
+}
+
+.chat-specialties span {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 30px;
+
+  padding: 6px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  color: var(--accent);
+
+  background: var(--panel);
+
+  font-size: 10px;
+  font-weight: 600;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.chat-specialties span:hover {
+  border-color: var(--border-strong);
+
+  background: var(--panel-secondary);
+}
+
+/* ==================================================
+   13. LISTA DE MENSAGENS
+================================================== */
+
+.chat-messages {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 23px;
+}
+
+/* entrada das mensagens */
+
+.chat-message {
+  width: fit-content;
+  max-width: min(92%, 820px);
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 11px;
+
+  animation: frigate-message-enter 0.28s ease both;
+}
+
+.chat-message.user {
+  align-self: flex-end;
+
+  flex-direction: row-reverse;
+}
+
+.chat-message.assistant {
+  align-self: flex-start;
+}
+
+/* ==================================================
+   14. AVATAR DAS MENSAGENS
+================================================== */
+
+.chat-message-avatar {
+  width: 36px;
+  height: 36px;
+
+  flex: 0 0 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #0b5774,
+    #087fa3
+  );
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.chat-message.assistant .chat-message-avatar img {
+  width: 75%;
+  height: 75%;
+
+  display: block;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+}
+
+.chat-message.user .chat-message-avatar {
+  border-color: rgba(255, 255, 255, 0.13);
+
+  background: linear-gradient(
+    145deg,
+    #42627a,
+    #28465e
+  );
+}
+
+/* ==================================================
+   15. CARTÕES DAS MENSAGENS
+================================================== */
+
+.chat-message-content {
+  min-width: 0;
+  max-width: 100%;
+
+  padding: 13px 16px;
+
+  border: 1px solid var(--border);
+  border-radius: 4px 15px 15px 15px;
+
+  color: var(--text);
+
+  background: var(--assistant-message);
+
+  box-shadow: var(--soft-shadow);
+}
+
+.chat-message.user .chat-message-content {
+  border-color: rgba(71, 191, 212, 0.22);
+  border-radius: 15px 4px 15px 15px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #075b7b,
+    #087fa3
+  );
+
+  box-shadow: 0 5px 15px rgba(8, 127, 163, 0.12);
+}
+
+.chat-home.theme-light .chat-message.user .chat-message-content {
+  color: #10394d;
+
+  background: linear-gradient(
+    135deg,
+    #d8f0f5,
+    #c8eaf1
+  );
+
+  border-color: rgba(8, 127, 163, 0.15);
+}
+
+/* nome do autor */
+
+.chat-message-author {
+  display: block;
+
+  color: var(--accent);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.chat-message.user .chat-message-author {
+  color: rgba(226, 248, 255, 0.85);
+}
+
+.chat-home.theme-light .chat-message.user .chat-message-author {
+  color: #087fa3;
+}
+
+/* conteúdo */
+
+.chat-message-content p {
+  margin: 7px 0 0;
+
+  color: inherit;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-message-content .formatted-message {
+  max-width: 100%;
+
+  color: inherit;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  overflow-wrap: anywhere;
+}
+
+.chat-message-content .formatted-message > * {
+  max-width: 100%;
+}
+
+.chat-message-content .formatted-message .formatted-paragraph {
+  margin: 7px 0 10px;
+}
+
+.chat-message-content .formatted-message .formatted-quote p {
+  margin: 5px 0;
+}
+
+.chat-message-content .formatted-message p:last-child {
+  margin-bottom: 0;
+}
+
+.chat-message-content .formatted-message ul,
+.chat-message-content .formatted-message ol {
+  padding-left: 22px;
+  margin: 8px 0;
+}
+
+.chat-message-content .formatted-message li {
+  margin-bottom: 5px;
+}
+
+.chat-message-content .formatted-message pre {
+  max-width: 100%;
+
+  padding: 12px;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: rgba(5, 28, 43, 0.10);
+}
+
+.chat-home.theme-light .chat-message-content .formatted-message pre {
+  background: #edf5f8;
+}
+
+.chat-message-content .formatted-message code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+}
+
+/* mensagens finais */
+
+.chat-messages-end {
+  width: 1px;
+  height: 1px;
+
+  flex: 0 0 1px;
+}
+
+/* ==================================================
+   16. BOTÃO DE LEITURA EM VOZ ALTA
+================================================== */
+
+.voice-read-button {
+  min-height: 31px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  margin-top: 10px;
+  padding: 0 11px;
+
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+
+  color: var(--accent);
+
+  background: var(--panel);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.voice-read-button:hover:not(:disabled) {
+  color: var(--accent-light);
+
+  border-color: var(--accent);
+
+  background: var(--panel-secondary);
+}
+
+.voice-read-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==================================================
+   17. ÁREA INFERIOR DO CHAT
+================================================== */
+
+.chat-footer {
+  width: 100%;
+  max-width: 930px;
+
+  align-self: center;
+
+  flex: 0 0 auto;
+
+  margin-top: auto;
+  padding-top: 13px;
+}
+
+/* ==================================================
+   18. CONFIGURAÇÕES DE VOZ NO CHAT
+================================================== */
+
+.voice-settings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+
+  margin-bottom: 11px;
+}
+
+.voice-settings label {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+}
+
+.voice-settings select {
+  max-width: 210px;
+  height: 32px;
+
+  padding: 0 9px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  outline: none;
+
+  color: var(--text);
+  background: var(--panel);
+
+  font-size: 10px;
+
+  cursor: pointer;
+
+  transition: border-color 0.2s ease;
+}
+
+.voice-settings select:focus {
+  border-color: var(--accent);
+}
+
+/* ==================================================
+   19. CAMPO DE MENSAGEM
+================================================== */
+
+.chat-composer {
+  width: 100%;
+  min-height: 61px;
+
+  display: flex;
+  align-items: flex-end;
+
+  gap: 9px;
+
+  padding: 8px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  background: var(--panel);
+
+  box-shadow:
+    0 6px 22px rgba(0, 0, 0, 0.08);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.chat-composer:focus-within {
+  border-color: var(--accent);
+
+  box-shadow:
+    0 0 0 3px rgba(38, 182, 204, 0.09),
+    0 6px 22px rgba(0, 0, 0, 0.08);
+}
+
+.chat-composer textarea {
+  height: 43px;
+  min-height: 43px;
+  max-height: 180px;
+
+  flex: 1;
+  min-width: 0;
+
+  padding: 10px 12px;
+
+  resize: none;
+  overflow-y: auto;
+
+  border: none;
+  outline: none;
+
+  color: var(--text);
+  background: transparent;
+
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.chat-composer textarea::placeholder {
+  color: var(--muted);
+}
+
+.chat-composer textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* botão enviar */
+
+.chat-composer > button {
+  min-width: 86px;
+  height: 43px;
+
+  flex: 0 0 auto;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 15px;
+
+  border: 0;
+  border-radius: 11px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #075b7b,
+    #087fa3,
+    #18a5bd
+  );
+
+  box-shadow: 0 4px 12px rgba(8, 127, 163, 0.16);
+
+  font-size: 11px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.chat-composer > button:hover:not(:disabled) {
+  filter: brightness(1.12);
+
+  box-shadow: 0 6px 17px rgba(8, 127, 163, 0.23);
+
+  transform: translateY(-2px);
+}
+
+.chat-composer > button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.chat-composer > button:disabled {
+  opacity: 0.4;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+}
+
+/* microfone do chat */
+
+.chat-composer .voice-microphone-button {
+  width: 43px;
+  height: 43px;
+  min-width: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  color: var(--accent);
+
+  background: var(--panel-secondary);
+
+  font-size: 16px;
+}
+
+.chat-composer .voice-microphone-button:hover:not(:disabled) {
+  border-color: var(--accent);
+
+  background: var(--panel-hover);
+}
+
+.chat-composer .voice-microphone-button.recording {
+  border-color: rgba(237, 120, 131, 0.5);
+
+  color: #ffffff;
+
+  background: #b74756;
+
+  animation: microphone-pulse 1.5s ease-in-out infinite;
+}
+
+.chat-footer > p {
+  margin: 9px 0 0;
+
+  color: var(--muted);
+
+  text-align: center;
+
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* ==================================================
+   20. AVISOS DE ÁUDIO
+================================================== */
+
+.voice-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin: 0 0 10px;
+  padding: 10px 12px;
+
+  border: 1px solid rgba(237, 120, 131, 0.24);
+  border-radius: 10px;
+
+  color: var(--danger);
+
+  background: rgba(237, 120, 131, 0.08);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.voice-error button {
+  width: 27px;
+  height: 27px;
+
+  flex: 0 0 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 7px;
+
+  color: inherit;
+  background: transparent;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.voice-error button:hover {
+  background: rgba(237, 120, 131, 0.13);
+}
+
+.voice-listening-indicator {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  margin: 0 0 9px;
+
+  color: var(--success);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.voice-recording-dot {
+  width: 8px;
+  height: 8px;
+
+  flex: 0 0 8px;
+
+  border-radius: 50%;
+
+  background: var(--success);
+
+  box-shadow: 0 0 10px rgba(72, 201, 155, 0.35);
+
+  animation: microphone-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes microphone-pulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(0.88);
+  }
+}
+
+/* ==================================================
+   21. JANELA DE MEMÓRIA
+================================================== */
+
+.memory-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: grid;
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgba(2, 13, 23, 0.76);
+
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  animation: overlay-enter 0.2s ease both;
+}
+
+.memory-modal {
+  width: min(620px, 100%);
+  max-height: min(82vh, 760px);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
+  padding: 24px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-strong);
+  border-radius: 19px;
+
+  color: var(--text);
+  background: var(--sidebar);
+
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.38);
+
+  animation: modal-enter 0.3s ease both;
+}
+
+.memory-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.memory-modal-header h2 {
+  margin: 7px 0 0;
+
+  color: var(--text);
+
+  font-size: 22px;
+  font-weight: 750;
+}
+
+.memory-modal-header > button,
+.memory-item > button {
+  width: 33px;
+  height: 33px;
+
+  flex: 0 0 33px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  color: var(--muted);
+  background: var(--panel);
+
+  font-size: 19px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.memory-modal-header > button:hover,
+.memory-item > button:hover {
+  color: var(--text);
+
+  background: var(--panel-hover);
+}
+
+.memory-description,
+.memory-notice {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.memory-notice {
+  color: #d9ad6c;
+}
+
+/* lista */
+
+.memory-list {
+  min-height: 80px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  padding-right: 4px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-dark) transparent;
+}
+
+.memory-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding: 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  background: var(--panel);
+
+  transition: border-color 0.2s ease;
+}
+
+.memory-item:hover {
+  border-color: var(--border-strong);
+}
+
+.memory-item p {
+  margin: 6px 0 0;
+
+  color: var(--text);
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+.memory-category {
+  color: var(--accent);
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.memory-empty {
+  margin: 0;
+
+  padding: 28px 16px;
+
+  border: 1px dashed var(--border);
+  border-radius: 11px;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  text-align: center;
+}
+
+/* rodapé do modal */
+
+.memory-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-top: 13px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+
+  font-size: 10px;
+}
+
+.memory-modal-footer > div {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.memory-modal-footer button {
+  min-height: 36px;
+
+  padding: 0 14px;
+
+  border: 0;
+  border-radius: 9px;
+
+  color: #ffffff;
+
+  background: var(--button);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.memory-modal-footer button:hover:not(:disabled) {
+  background: var(--button-hover);
+
+  transform: translateY(-1px);
+}
+
+.memory-modal-footer .memory-refresh-button {
+  color: var(--text);
+
+  border: 1px solid var(--border);
+
+  background: var(--panel);
+}
+
+.memory-modal-footer button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* ==================================================
+   22. MODO DE VOZ - TELA INDEPENDENTE
+================================================== */
+
+.chat-home.voice-mode-active {
+  height: 100vh;
+  height: 100dvh;
+
+  min-height: 500px;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  overflow: hidden;
+}
+
+.chat-home.voice-mode-active > .chat-sidebar {
+  display: none;
+}
+
+.chat-home.voice-mode-active > .chat-main {
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+
+  padding: 23px clamp(18px, 5vw, 65px) 18px;
+}
+
+/* ==================================================
+   23. CONTAINER DO MODO DE VOZ
+================================================== */
+
+.voice-mode-screen {
+  width: 100%;
+  max-width: 1080px;
+  height: 100%;
+
+  min-height: 0;
+
+  align-self: center;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+/* cabeçalho */
+
+.voice-mode-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 18px;
+
+  padding-bottom: 15px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.voice-mode-header h1 {
+  margin: 7px 0 5px;
+
+  color: var(--text);
+
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.voice-mode-header p {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.voice-mode-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 9px;
+
+  flex-wrap: wrap;
+}
+
+.voice-mode-back {
+  min-height: 39px;
+
+  flex: 0 0 auto;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  color: var(--text);
+  background: var(--panel);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.voice-mode-back:hover {
+  color: var(--accent);
+
+  border-color: var(--accent);
+
+  background: var(--panel-secondary);
+}
+
+/* ==================================================
+   24. LAYOUT DO MODO DE VOZ
+================================================== */
+
+.voice-mode-layout {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  padding: 8px 0;
+}
+
+.voice-mode-stage {
+  width: 100%;
+  max-width: 900px;
+
+  flex: 1;
+  min-height: 210px;
+  max-height: min(48vh, 420px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  border: 1px solid var(--border);
+  border-radius: 19px;
+
+  background:
+    radial-gradient(
+      circle at center,
+      rgba(38, 182, 204, 0.11),
+      transparent 62%
+    ),
+    var(--panel);
+
+  box-shadow: var(--soft-shadow);
+}
+
+/* ==================================================
+   25. ORBE DE VOZ
+================================================== */
+
+.voice-orb-shell {
+  width: clamp(130px, 20vh, 190px);
+
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(38, 182, 204, 0.14),
+      transparent 70%
+    );
+
+  transition: transform 0.3s ease;
+}
+
+.voice-orb {
+  width: 76%;
+  height: 76%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(75, 205, 224, 0.45);
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 35% 27%,
+      #287d9e,
+      #10506f 48%,
+      #08253d 100%
+    );
+
+  box-shadow:
+    0 0 0 10px rgba(38, 182, 204, 0.06),
+    0 0 35px rgba(38, 182, 204, 0.18),
+    inset 0 0 28px rgba(38, 182, 204, 0.12);
+
+  font-size: 0;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.voice-orb img {
+  display: block;
+
+  width: 49%;
+  height: 49%;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+}
+
+.voice-orb svg {
+  width: 45%;
+  height: 45%;
+}
+
+/* estado ouvindo */
+
+.voice-mode-stage.listening .voice-orb-shell {
+  animation: voice-listening-pulse 2s ease-in-out infinite;
+}
+
+.voice-mode-stage.listening .voice-orb {
+  box-shadow:
+    0 0 0 13px rgba(38, 182, 204, 0.09),
+    0 0 48px rgba(38, 182, 204, 0.38),
+    inset 0 0 30px rgba(38, 182, 204, 0.2);
+}
+
+@keyframes voice-listening-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+/* estado pensando */
+
+.voice-mode-stage.thinking .voice-orb {
+  animation: voice-thinking 1.5s ease-in-out infinite;
+}
+
+@keyframes voice-thinking {
+  0%,
+  100% {
+    filter: brightness(0.94);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.2);
+    transform: scale(0.95);
+  }
+}
+
+/* estado falando */
+
+.voice-mode-stage.speaking .voice-orb {
+  animation: voice-speaking 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes voice-speaking {
+  from {
+    transform: scale(0.97);
+
+    box-shadow:
+      0 0 0 10px rgba(38, 182, 204, 0.06),
+      0 0 25px rgba(38, 182, 204, 0.18);
+  }
+
+  to {
+    transform: scale(1.06);
+
+    box-shadow:
+      0 0 0 16px rgba(38, 182, 204, 0.12),
+      0 0 55px rgba(38, 182, 204, 0.42);
+  }
+}
+
+/* ==================================================
+   26. STATUS DO MODO DE VOZ
+================================================== */
+
+.voice-mode-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  padding: 9px 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 30px;
+
+  color: var(--text);
+  background: var(--panel-secondary);
+
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.voice-mode-status-dot {
+  width: 8px;
+  height: 8px;
+
+  flex: 0 0 8px;
+
+  border-radius: 50%;
+
+  background: var(--muted);
+}
+
+.voice-mode-status.listening .voice-mode-status-dot {
+  background: var(--success);
+
+  box-shadow: 0 0 10px rgba(72, 201, 155, 0.55);
+}
+
+.voice-mode-status.thinking .voice-mode-status-dot {
+  background: #e8b45c;
+
+  animation: voice-status-blink 1s infinite;
+}
+
+.voice-mode-status.speaking .voice-mode-status-dot {
+  background: var(--accent);
+
+  box-shadow: 0 0 10px rgba(38, 182, 204, 0.55);
+}
+
+@keyframes voice-status-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.voice-mode-guidance {
+  max-width: 360px;
+
+  margin: 11px 0 0;
+
+  color: var(--muted);
+
+  text-align: center;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ==================================================
+   27. LEGENDAS DO MODO DE VOZ
+================================================== */
+
+.voice-caption-area {
+  width: 100%;
+  max-width: 900px;
+
+  min-height: 100px;
+  max-height: min(23vh, 180px);
+
+  flex: 0 1 155px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 9px;
+
+  padding: 14px 17px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  background: var(--panel);
+
+  box-shadow: var(--soft-shadow);
+}
+
+.voice-caption-header {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  padding-bottom: 9px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.voice-caption-author {
+  color: var(--accent);
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.5px;
+}
+
+.voice-caption-label {
+  color: var(--muted);
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.voice-caption-content {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  color: var(--text);
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.voice-caption-content p {
+  margin: 0 0 8px;
+}
+
+.voice-caption-content > * {
+  max-width: 100%;
+}
+
+.voice-caption-placeholder {
+  color: var(--muted);
+
+  font-size: 11px;
+  font-style: italic;
+}
+
+.voice-caption-content .formatted-message {
+  color: var(--text);
+
+  font-size: 12px;
+  line-height: 1.65;
+
+  overflow-wrap: anywhere;
+}
+
+.voice-caption-content .formatted-message > * {
+  max-width: 100%;
+}
+
+.voice-caption-content .formatted-message p {
+  margin: 0 0 9px;
+}
+
+.voice-caption-content .formatted-message p:last-child {
+  margin-bottom: 0;
+}
+
+.voice-caption-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.voice-caption-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.voice-caption-content::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--border-strong);
+}
+
+/* ==================================================
+   28. CONTROLES DO MODO DE VOZ
+================================================== */
+
+.voice-mode-footer {
+  width: 100%;
+
+  flex: 0 0 auto;
+
+  padding-top: 13px;
+
+  border-top: 1px solid var(--border);
+}
+
+.voice-mode-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 11px;
+}
+
+.voice-control-button {
+  width: 100%;
+  min-height: 63px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 11px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  color: var(--text);
+  background: var(--panel);
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.voice-control-button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+
+  background: var(--panel-secondary);
+
+  transform: translateY(-2px);
+}
+
+.voice-control-button.enabled {
+  border-color: var(--border-strong);
+
+  background: var(--panel-secondary);
+}
+
+.voice-control-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.voice-control-icon {
+  width: 37px;
+  height: 37px;
+
+  flex: 0 0 37px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 11px;
+
+  color: var(--accent);
+
+  background: var(--bg-soft);
+
+  font-size: 16px;
+}
+
+.voice-control-text {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.voice-control-text strong {
+  color: var(--text);
+
+  font-size: 10px;
+}
+
+.voice-control-text small {
+  color: var(--muted);
+
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+/* ==================================================
+   29. CONFIGURAÇÕES DO MODO DE VOZ
+================================================== */
+
+.voice-mode-settings {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 11px;
+
+  margin-top: 12px;
+}
+
+.voice-mode-settings label {
+  min-width: 150px;
+
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 9px;
+
+  color: var(--muted);
+
+  font-size: 10px;
+}
+
+.voice-mode-settings select {
+  min-width: 0;
+  max-width: 190px;
+  height: 33px;
+
+  flex: 1;
+
+  padding: 0 9px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  outline: none;
+
+  color: var(--text);
+  background: var(--panel);
+
+  font-size: 10px;
+}
+
+.voice-mode-settings select:focus {
+  border-color: var(--accent);
+}
+
+.voice-mode-tip {
+  margin: 9px 0 0;
+
+  color: var(--muted);
+
+  text-align: center;
+
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* ==================================================
+   30. ERROS DO MODO DE VOZ
+================================================== */
+
+.voice-mode-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin: 0;
+  padding: 10px 12px;
+
+  border: 1px solid rgba(237, 120, 131, 0.25);
+  border-radius: 10px;
+
+  color: var(--danger);
+  background: rgba(237, 120, 131, 0.08);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.voice-mode-error button {
+  width: 26px;
+  height: 26px;
+
+  flex: 0 0 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 7px;
+
+  color: inherit;
+  background: transparent;
+
+  font-size: 18px;
+
+  cursor: pointer;
+}
+
+.voice-mode-error button:hover {
+  background: rgba(237, 120, 131, 0.13);
+}
+
+/* ==================================================
+   31. TRANSIÇÕES E ANIMAÇÕES GERAIS
+================================================== */
+
+@keyframes frigate-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes frigate-message-enter {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcome-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes overlay-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================================================
+   32. RESPONSIVIDADE - TABLETS
+================================================== */
+
+@media (max-width: 950px) {
+  .chat-home {
+    grid-template-columns: 225px minmax(0, 1fr);
+  }
+
+  .chat-sidebar {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  .chat-main {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .chat-message {
+    max-width: 95%;
+  }
+}
+
+/* ==================================================
+   33. RESPONSIVIDADE - CELULARES
+================================================== */
+
+@media (max-width: 760px) {
+  .chat-home:not(.voice-mode-active) {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow: visible;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-sidebar {
+    width: 100%;
+    height: auto;
+
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+
+    padding: 12px 15px;
+
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-brand {
+    margin: 0 auto 0 0;
+    padding: 0;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-brand-icon {
+    width: 36px;
+    height: 36px;
+
+    flex-basis: 36px;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-brand strong {
+    font-size: 14px;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-brand small {
+    display: none;
+  }
+
+  .chat-home:not(.voice-mode-active) .new-chat-button {
+    width: auto;
+    min-height: 37px;
+
+    padding: 0 11px;
+
+    font-size: 10px;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-history {
+    width: 100%;
+    max-height: 125px;
+
+    flex: 0 0 100%;
+
+    order: 3;
+
+    margin-top: 12px;
+  }
+
+  .chat-home:not(.voice-mode-active) .conversation-list {
+    max-height: 95px;
+
+    overflow-y: auto;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-sidebar-bottom {
+    width: 100%;
+
+    order: 4;
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    padding-top: 9px;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-user-profile {
+    min-width: 0;
+
+    flex: 1;
+
+    margin: 0;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-user-info small {
+    display: none;
+  }
+
+  .chat-home:not(.voice-mode-active) .sidebar-action {
+    width: auto;
+    min-height: 34px;
+
+    padding: 8px;
+  }
+
+  .chat-home:not(.voice-mode-active) .chat-main {
+    width: 100%;
+
+    height: 650px;
+    min-height: 480px;
+
+    padding: 16px 13px;
+  }
+
+  .chat-topbar {
+    gap: 9px;
+
+    padding-bottom: 13px;
+  }
+
+  .chat-topbar h1 {
+    font-size: 20px;
+  }
+
+  .chat-eyebrow {
+    font-size: 8px;
+  }
+
+  .chat-status {
+    padding: 7px 9px;
+
+    font-size: 9px;
+  }
+
+  .chat-messages-area {
+    padding: 19px 2px;
+  }
+
+  .chat-welcome {
+    padding-top: 13px;
+  }
+
+  .chat-welcome-anchor {
+    width: 65px;
+    height: 65px;
+
+    border-radius: 20px;
+  }
+
+  .chat-welcome h2 {
+    font-size: 21px;
+  }
+
+  .chat-welcome p {
+    font-size: 11px;
+  }
+
+  .chat-specialties {
+    gap: 6px;
+  }
+
+  .chat-specialties span {
+    min-height: 27px;
+
+    padding: 5px 9px;
+
+    font-size: 9px;
+  }
+
+  .chat-message {
+    max-width: 97%;
+
+    gap: 8px;
+  }
+
+  .chat-message-avatar {
+    width: 31px;
+    height: 31px;
+
+    flex-basis: 31px;
+  }
+
+  .chat-message-content {
+    padding: 10px 12px;
+  }
+
+  .chat-message-content p,
+  .chat-message-content .formatted-message {
+    font-size: 12px;
+  }
+
+  .chat-footer {
+    padding-top: 10px;
+  }
+
+  .chat-composer {
+    gap: 6px;
+
+    padding: 6px;
+  }
+
+  .chat-composer textarea {
+    height: 43px;
+    min-height: 43px;
+    max-height: 145px;
+
+    padding: 10px 8px;
+
+    font-size: 12px;
+  }
+
+  .chat-composer > button {
+    min-width: 68px;
+
+    padding: 0 10px;
+
+    font-size: 10px;
+  }
+
+  .chat-composer .voice-microphone-button {
+    width: 39px;
+    min-width: 39px;
+    height: 43px;
+  }
+
+  .chat-footer > p {
+    font-size: 8px;
+  }
+}
+
+/* ==================================================
+   34. RESPONSIVIDADE - MEMÓRIA
+================================================== */
+
+@media (max-width: 760px) {
+  .memory-modal {
+    width: 100%;
+    max-height: 88vh;
+
+    padding: 18px;
+
+    border-radius: 16px;
+  }
+
+  .memory-modal-header h2 {
+    font-size: 19px;
+  }
+
+  .memory-modal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .memory-modal-footer > div {
+    width: 100%;
+  }
+
+  .memory-modal-footer button {
+    flex: 1;
+  }
+}
+
+/* ==================================================
+   35. RESPONSIVIDADE - MODO VOZ
+================================================== */
+
+@media (max-width: 760px) {
+  .chat-home.voice-mode-active {
+    width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 500px;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow: hidden;
+  }
+
+  .chat-home.voice-mode-active > .chat-main {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    padding: 13px;
+  }
+
+  .voice-mode-screen {
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    gap: 10px;
+
+    overflow: hidden;
+  }
+
+  .voice-mode-header {
+    flex-shrink: 0;
+
+    padding-bottom: 10px;
+  }
+
+  .voice-mode-header h1 {
+    margin: 5px 0;
+
+    font-size: 20px;
+  }
+
+  .voice-mode-header p {
+    font-size: 9px;
+  }
+
+  .voice-mode-back {
+    min-height: 34px;
+
+    padding: 0 10px;
+
+    font-size: 9px;
+  }
+
+  .voice-mode-layout {
+    flex: 1;
+    min-height: 0;
+
+    gap: 9px;
+
+    padding: 0;
+
+    overflow: hidden;
+  }
+
+  .voice-mode-stage {
+    width: 100%;
+    max-width: none;
+
+    flex: 1;
+
+    min-height: 125px;
+    max-height: none;
+
+    padding: 10px;
+  }
+
+  .voice-orb-shell {
+    width: clamp(95px, 17vh, 145px);
+
+    margin-bottom: 10px;
+  }
+
+  .voice-mode-status {
+    padding: 7px 11px;
+
+    font-size: 10px;
+  }
+
+  .voice-mode-guidance {
+    max-width: 270px;
+
+    margin-top: 7px;
+
+    font-size: 9px;
+  }
+
+  .voice-caption-area {
+    width: 100%;
+
+    min-height: 75px;
+    max-height: 20vh;
+
+    flex: 0 1 125px;
+
+    padding: 10px 12px;
+
+    gap: 7px;
+  }
+
+  .voice-caption-header {
+    padding-bottom: 7px;
+  }
+
+  .voice-caption-author {
+    font-size: 9px;
+  }
+
+  .voice-caption-label {
+    font-size: 7px;
+  }
+
+  .voice-caption-content,
+  .voice-caption-content .formatted-message {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .voice-mode-footer {
+    flex-shrink: 0;
+
+    padding-top: 9px;
+  }
+
+  .voice-mode-controls {
+    gap: 8px;
+  }
+
+  .voice-control-button {
+    min-height: 53px;
+
+    gap: 8px;
+
+    padding: 7px 9px;
+  }
+
+  .voice-control-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+  }
+
+  .voice-control-text {
+    gap: 3px;
+  }
+
+  .voice-control-text strong {
+    font-size: 9px;
+  }
+
+  .voice-control-text small {
+    font-size: 8px;
+  }
+
+  .voice-mode-settings {
+    gap: 8px;
+
+    margin-top: 9px;
+  }
+
+  .voice-mode-settings label {
+    min-width: 0;
+
+    font-size: 9px;
+  }
+
+  .voice-mode-settings select {
+    max-width: 65%;
+
+    height: 29px;
+
+    font-size: 9px;
+  }
+
+  .voice-mode-tip {
+    margin-top: 6px;
+
+    font-size: 8px;
+  }
+
+  .voice-mode-error {
+    flex-shrink: 0;
+
+    padding: 7px 10px;
+
+    font-size: 9px;
+  }
+}
+
+/* ==================================================
+   36. CELULARES PEQUENOS
+================================================== */
+
+@media (max-width: 420px) {
+  .chat-home.voice-mode-active > .chat-main {
+    padding: 9px;
+  }
+
+  .voice-mode-header {
+    gap: 7px;
+  }
+
+  .voice-mode-header h1 {
+    font-size: 18px;
+  }
+
+  .voice-mode-header .chat-eyebrow {
+    font-size: 7px;
+  }
+
+  .voice-mode-header p {
+    font-size: 8px;
+  }
+
+  .voice-mode-back {
+    min-height: 32px;
+
+    padding: 0 8px;
+
+    font-size: 8px;
+  }
+
+  .voice-mode-stage {
+    min-height: 110px;
+  }
+
+  .voice-caption-area {
+    min-height: 68px;
+  }
+
+  .voice-control-button {
+    gap: 6px;
+
+    padding: 6px;
+  }
+
+  .voice-control-text strong {
+    font-size: 8px;
+  }
+
+  .voice-control-text small {
+    font-size: 7px;
+  }
+
+  .voice-control-icon {
+    width: 27px;
+    height: 27px;
+
+    flex-basis: 27px;
+  }
+}
+
+/* ==================================================
+   37. TELAS COM POUCA ALTURA
+================================================== */
+
+@media (max-height: 650px) and (min-width: 761px) {
+  .chat-main {
+    padding-top: 15px;
+    padding-bottom: 11px;
+  }
+
+  .chat-topbar {
+    padding-bottom: 10px;
+  }
+
+  .chat-messages-area {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .chat-footer {
+    padding-top: 8px;
+  }
+
+  .chat-home.voice-mode-active > .chat-main {
+    padding-top: 11px;
+    padding-bottom: 9px;
+  }
+
+  .voice-mode-screen {
+    gap: 8px;
+  }
+
+  .voice-mode-header {
+    padding-bottom: 8px;
+  }
+
+  .voice-mode-layout {
+    gap: 8px;
+    padding: 3px 0;
+  }
+
+  .voice-mode-stage {
+    min-height: 140px;
+    max-height: 36vh;
+  }
+
+  .voice-orb-shell {
+    width: 105px;
+
+    margin-bottom: 8px;
+  }
+
+  .voice-mode-guidance {
+    margin-top: 6px;
+
+    font-size: 9px;
+  }
+
+  .voice-caption-area {
+    min-height: 75px;
+    max-height: 18vh;
+
+    flex-basis: 100px;
+
+    padding: 9px 13px;
+  }
+
+  .voice-mode-footer {
+    padding-top: 7px;
+  }
+
+  .voice-control-button {
+    min-height: 48px;
+  }
+
+  .voice-mode-settings {
+    margin-top: 6px;
+  }
+
+  .voice-mode-tip {
+    margin-top: 4px;
+  }
+}
+
+/* ==================================================
+   38. ACESSIBILIDADE
+================================================== */
+
+.chat-home button:focus-visible,
+.chat-home textarea:focus-visible,
+.chat-home select:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   39. DISPOSITIVOS SEM HOVER
+================================================== */
+
+@media (hover: none) {
+  .delete-conversation-button {
+    opacity: 1;
+  }
+}
+
+/* ==================================================
+   40. MOVIMENTO REDUZIDO
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-home *,
+  .chat-home *::before,
+  .chat-home *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

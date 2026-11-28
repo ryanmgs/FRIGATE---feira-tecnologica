@@ -1,0 +1,144 @@
+.formatted-message {
+  min-width: 0;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.formatted-message > :first-child {
+  margin-top: 0;
+}
+
+.formatted-message > :last-child {
+  margin-bottom: 0;
+}
+
+.formatted-paragraph {
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+}
+
+.formatted-heading {
+  margin: 18px 0 8px;
+  color: inherit;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.formatted-heading:first-child {
+  margin-top: 0;
+}
+
+.formatted-heading:is(h1, h2) {
+  font-size: 1.2em;
+}
+
+.formatted-heading:is(h3, h4) {
+  font-size: 1.08em;
+}
+
+.formatted-heading:is(h5, h6) {
+  font-size: 1em;
+}
+
+.formatted-list {
+  margin: 8px 0 14px;
+  padding-left: 24px;
+}
+
+.formatted-list li {
+  margin: 5px 0;
+  padding-left: 2px;
+}
+
+.formatted-inline-code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+.formatted-code-block {
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 13px 15px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.2);
+  color: inherit;
+  white-space: pre;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.formatted-code-block code {
+  font-family: inherit;
+}
+
+.formatted-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  margin: 12px 0 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+.formatted-table {
+  width: 100%;
+  min-width: 380px;
+  border-collapse: collapse;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.formatted-table th,
+.formatted-table td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.formatted-table th {
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.formatted-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.formatted-quote {
+  margin: 12px 0;
+  padding: 5px 13px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.formatted-quote p {
+  margin: 5px 0;
+}
+
+.formatted-divider {
+  margin: 15px 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.formatted-message a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.formatted-message strong {
+  font-weight: 700;
+}

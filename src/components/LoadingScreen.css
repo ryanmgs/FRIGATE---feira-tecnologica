@@ -1,0 +1,423 @@
+
+/* ==========================================
+   FRIGATE - LOADING SCREEN
+========================================== */
+
+.frigate-loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(38, 182, 204, 0.17),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      #061727,
+      #0a2d49 55%,
+      #075b7b
+    );
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  isolation: isolate;
+}
+
+/* BRILHOS DE FUNDO */
+
+.loading-background-glow {
+  position: absolute;
+  z-index: -1;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background: rgba(38, 182, 204, 0.10);
+
+  filter: blur(100px);
+
+  animation: loading-glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes loading-glow {
+  from {
+    transform: scale(0.85);
+    opacity: 0.4;
+  }
+
+  to {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+/* CONTEÚDO CENTRAL */
+
+.loading-content {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 25px;
+
+  text-align: center;
+
+  animation: loading-content-enter 0.8s ease both;
+
+  transition:
+    opacity 0.45s ease,
+    transform 0.65s ease;
+}
+
+@keyframes loading-content-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* LOGO */
+
+.loading-logo-frame {
+  position: relative;
+
+  width: 112px;
+  height: 112px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+
+  border: 1px solid rgba(79, 211, 225, 0.28);
+  border-radius: 31px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.22),
+    0 0 0 9px rgba(38, 182, 204, 0.055),
+    0 0 35px rgba(38, 182, 204, 0.16);
+
+  animation: loading-logo-float 3.5s ease-in-out infinite;
+}
+
+.loading-logo-frame > img {
+  display: block;
+
+  width: 76%;
+  height: 76%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+/* ANEL DA LOGO */
+
+.loading-logo-ring {
+  position: absolute;
+
+  inset: -13px;
+
+  border: 1px solid rgba(71, 211, 225, 0.28);
+  border-radius: 37px;
+
+  animation: loading-ring 3s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+@keyframes loading-ring {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scale(1.07);
+    opacity: 0.9;
+  }
+}
+
+@keyframes loading-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* NOME */
+
+.loading-content h1 {
+  margin: 27px 0 5px;
+
+  color: #ffffff;
+
+  font-size: 32px;
+  font-weight: 850;
+
+  letter-spacing: 5px;
+}
+
+.loading-subtitle {
+  margin: 0;
+
+  color: rgba(222, 246, 252, 0.72);
+
+  font-size: 12px;
+  letter-spacing: 1.1px;
+}
+
+/* PROGRESSO */
+
+.loading-progress {
+  width: 180px;
+  height: 4px;
+
+  margin-top: 35px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.loading-progress span {
+  display: block;
+
+  width: 42%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #087fa3,
+    #26b6cc,
+    #8ce6ed
+  );
+
+  box-shadow: 0 0 12px rgba(38, 182, 204, 0.65);
+
+  animation: loading-progress-move 1.8s ease-in-out infinite;
+}
+
+@keyframes loading-progress-move {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* TEXTO DE STATUS */
+
+.loading-status {
+  margin: 15px 0 0;
+
+  color: rgba(222, 246, 252, 0.62);
+
+  font-size: 10px;
+  letter-spacing: 0.7px;
+}
+
+/* ==========================================
+   ONDAS INFERIORES
+========================================== */
+
+.loading-waves {
+  position: absolute;
+  z-index: 1;
+
+  left: 0;
+  right: 0;
+  bottom: -1px;
+
+  width: 100%;
+  height: 260px;
+
+  overflow: hidden;
+
+  pointer-events: none;
+}
+
+.loading-waves svg {
+  display: block;
+
+  width: 200%;
+  height: 100%;
+
+  transform: translateX(-25%);
+}
+
+.loading-wave {
+  animation: loading-wave-move 11s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+.wave-back {
+  fill: rgba(15, 124, 157, 0.23);
+}
+
+.wave-middle {
+  fill: rgba(23, 157, 181, 0.29);
+
+  animation-duration: 8s;
+  animation-direction: alternate-reverse;
+}
+
+.wave-front {
+  fill: rgba(38, 182, 204, 0.34);
+
+  animation-duration: 13s;
+}
+
+@keyframes loading-wave-move {
+  from {
+    transform: translateX(-2%) translateY(7px);
+  }
+
+  to {
+    transform: translateX(2%) translateY(-9px);
+  }
+}
+
+/* ==========================================
+   TRANSIÇÃO PARA A TELA PRINCIPAL
+========================================== */
+
+.loading-wave-curtain {
+  position: absolute;
+  z-index: 5;
+
+  inset: 0;
+
+  background: linear-gradient(
+    145deg,
+    #071b2c,
+    #075b7b 65%,
+    #087fa3
+  );
+
+  clip-path: polygon(
+    0 8%,
+    12% 12%,
+    25% 6%,
+    38% 12%,
+    51% 5%,
+    64% 12%,
+    77% 6%,
+    89% 11%,
+    100% 5%,
+    100% 100%,
+    0 100%
+  );
+
+  transform: translateY(105%);
+
+  pointer-events: none;
+}
+
+.frigate-loading-screen.is-leaving .loading-content {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.96);
+}
+
+.frigate-loading-screen.is-leaving .loading-waves {
+  opacity: 0.2;
+  transition: opacity 0.5s ease;
+}
+
+.frigate-loading-screen.is-leaving .loading-wave-curtain {
+  animation: loading-wave-transition 1.15s cubic-bezier(
+    0.76,
+    0,
+    0.24,
+    1
+  ) forwards;
+}
+
+@keyframes loading-wave-transition {
+  0% {
+    transform: translateY(105%);
+  }
+
+  45% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-105%);
+  }
+}
+
+/* ==========================================
+   TELAS PEQUENAS
+========================================== */
+
+@media (max-width: 480px) {
+  .loading-logo-frame {
+    width: 94px;
+    height: 94px;
+
+    border-radius: 26px;
+  }
+
+  .loading-content h1 {
+    font-size: 27px;
+  }
+
+  .loading-progress {
+    width: 155px;
+  }
+
+  .loading-waves {
+    height: 190px;
+  }
+}
+
+/* MOVIMENTO REDUZIDO */
+
+@media (prefers-reduced-motion: reduce) {
+  .frigate-loading-screen *,
+  .frigate-loading-screen *::before,
+  .frigate-loading-screen *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

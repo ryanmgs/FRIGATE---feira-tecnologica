@@ -1,0 +1,1646 @@
+
+/* ==========================================
+   FRIGATE - MINI PLAYER
+   Identidade visual oceânica
+========================================== */
+
+.frigate-mini-player {
+  --mini-bg: #edf6fa;
+  --mini-surface: rgba(255, 255, 255, 0.88);
+  --mini-surface-solid: #ffffff;
+  --mini-text: #102d45;
+  --mini-muted: #6c8495;
+  --mini-border: rgba(27, 91, 119, 0.13);
+  --mini-primary: #087fa3;
+  --mini-primary-dark: #075b7b;
+  --mini-accent: #25b9cd;
+  --mini-user-message: #d9f2f7;
+  --mini-assistant-message: #ffffff;
+  --mini-shadow: 0 12px 35px rgba(7, 45, 69, 0.10);
+  --mini-danger: #d94b59;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  overflow: hidden;
+
+  color: var(--mini-text);
+
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(38, 182, 204, 0.18),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 100% 90%,
+      rgba(8, 127, 163, 0.12),
+      transparent 40%
+    ),
+    var(--mini-bg);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+  box-sizing: border-box;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.frigate-mini-player *,
+.frigate-mini-player *::before,
+.frigate-mini-player *::after {
+  box-sizing: border-box;
+}
+
+.frigate-mini-player button,
+.frigate-mini-player textarea {
+  font: inherit;
+}
+
+/* ==========================================
+   TEMA ESCURO
+========================================== */
+
+.frigate-mini-player.theme-dark {
+  --mini-bg: #061827;
+  --mini-surface: rgba(12, 39, 57, 0.88);
+  --mini-surface-solid: #102d41;
+  --mini-text: #eaf7fc;
+  --mini-muted: #9bb4c4;
+  --mini-border: rgba(118, 190, 211, 0.16);
+  --mini-primary: #24bad1;
+  --mini-primary-dark: #0c87a9;
+  --mini-accent: #50d6e4;
+  --mini-user-message: #123e55;
+  --mini-assistant-message: #102d41;
+  --mini-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+  --mini-danger: #ff7885;
+
+  background:
+    radial-gradient(
+      ellipse at 5% 0%,
+      rgba(38, 182, 204, 0.13),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 100% 90%,
+      rgba(8, 127, 163, 0.16),
+      transparent 40%
+    ),
+    var(--mini-bg);
+}
+
+/* ==========================================
+   FUNDO COM ONDAS
+========================================== */
+
+.frigate-mini-player::before {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: 150%;
+  height: 210px;
+
+  left: -25%;
+  bottom: -155px;
+
+  border-radius: 48% 52% 0 0;
+
+  background: linear-gradient(
+    110deg,
+    rgba(38, 182, 204, 0.12),
+    rgba(8, 127, 163, 0.20),
+    rgba(38, 182, 204, 0.08)
+  );
+
+  animation: mini-wave 12s ease-in-out infinite alternate;
+
+  pointer-events: none;
+}
+
+.frigate-mini-player::after {
+  content: "";
+
+  position: absolute;
+  z-index: -1;
+
+  width: 150%;
+  height: 180px;
+
+  left: -25%;
+  bottom: -145px;
+
+  border-radius: 50% 50% 0 0;
+
+  border-top: 1px solid rgba(38, 182, 204, 0.16);
+
+  background: rgba(8, 127, 163, 0.045);
+
+  animation: mini-wave 16s ease-in-out infinite alternate-reverse;
+
+  pointer-events: none;
+}
+
+@keyframes mini-wave {
+  from {
+    transform: translateX(-3%) rotate(-2deg);
+  }
+
+  to {
+    transform: translateX(3%) rotate(2deg);
+  }
+}
+
+/* ==========================================
+   CABEÇALHO
+========================================== */
+
+.mini-player-header {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex: 0 0 auto;
+
+  min-height: 76px;
+
+  padding: 13px 17px;
+
+  border-bottom: 1px solid var(--mini-border);
+
+  background: var(--mini-surface);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mini-player-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.mini-player-anchor {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 43px;
+  height: 43px;
+
+  flex: 0 0 43px;
+
+  overflow: hidden;
+
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #0c3553,
+    #087fa3
+  );
+
+  box-shadow:
+    0 5px 14px rgba(8, 127, 163, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.mini-player-anchor img {
+  display: block;
+
+  width: 72%;
+  height: 72%;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter: brightness(0) invert(1);
+}
+
+.mini-player-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.mini-player-brand strong {
+  color: var(--mini-text);
+
+  font-size: 14px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+}
+
+.mini-player-brand small {
+  max-width: 190px;
+
+  color: var(--mini-muted);
+
+  font-size: 11px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-player-expand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 12px;
+
+  color: var(--mini-muted);
+  background: var(--mini-surface-solid);
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mini-player-expand:hover {
+  color: var(--mini-primary);
+
+  border-color: var(--mini-primary);
+
+  transform: translateY(-2px);
+}
+
+.mini-player-expand:active {
+  transform: scale(0.94);
+}
+
+/* ==========================================
+   ABAS DE NAVEGAÇÃO
+========================================== */
+
+.mini-player-tabs {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+
+  flex: 0 0 auto;
+
+  gap: 7px;
+
+  margin: 13px 15px 10px;
+  padding: 5px;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 14px;
+
+  background: var(--mini-surface);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.mini-player-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  flex: 1;
+
+  min-height: 38px;
+
+  border: 0;
+  border-radius: 10px;
+
+  color: var(--mini-muted);
+  background: transparent;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    color 0.22s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.mini-player-tabs button:hover {
+  color: var(--mini-primary);
+
+  background: rgba(38, 182, 204, 0.08);
+}
+
+.mini-player-tabs button.active {
+  color: #ffffff;
+
+  background: linear-gradient(
+    110deg,
+    #075b7b,
+    #087fa3,
+    #16a5bd
+  );
+
+  box-shadow: 0 4px 12px rgba(8, 127, 163, 0.22);
+}
+
+.mini-player-tabs button:active {
+  transform: scale(0.97);
+}
+
+.mini-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   ÍCONES
+========================================== */
+
+.mini-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   ÁREA DO CHAT
+========================================== */
+
+.mini-chat {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 0 13px 13px;
+}
+
+.mini-chat-messages {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  gap: 12px;
+
+  padding: 10px 4px 15px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--mini-primary) transparent;
+}
+
+.mini-chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.mini-chat-messages::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: rgba(8, 127, 163, 0.35);
+}
+
+.mini-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==========================================
+   TELA INICIAL DO CHAT
+========================================== */
+
+.mini-chat-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1;
+
+  min-height: 180px;
+
+  padding: 20px;
+
+  text-align: center;
+
+  animation: mini-fade-up 0.5s ease both;
+}
+
+.mini-chat-welcome-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 76px;
+  height: 76px;
+
+  margin-bottom: 17px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(38, 182, 204, 0.22);
+  border-radius: 25px;
+
+  background: linear-gradient(
+    145deg,
+    #0c3553,
+    #087fa3
+  );
+
+  box-shadow:
+    0 10px 28px rgba(8, 127, 163, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+
+  animation: mini-float 4s ease-in-out infinite;
+}
+
+.mini-chat-welcome-icon img {
+  display: block;
+
+  width: 65%;
+  height: 65%;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+}
+
+.mini-chat-welcome strong {
+  color: var(--mini-text);
+
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.mini-chat-welcome p {
+  max-width: 230px;
+
+  margin: 8px 0 0;
+
+  color: var(--mini-muted);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@keyframes mini-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes mini-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   MENSAGENS
+========================================== */
+
+.mini-message {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 90%;
+
+  gap: 5px;
+
+  animation: mini-fade-up 0.25s ease both;
+}
+
+.mini-message.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.mini-message.assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.mini-message > span {
+  padding: 0 5px;
+
+  color: var(--mini-muted);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.4px;
+}
+
+.mini-message > div {
+  padding: 11px 13px;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 14px;
+
+  color: var(--mini-text);
+
+  font-size: 12px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+
+  box-shadow: 0 3px 10px rgba(7, 45, 69, 0.035);
+}
+
+.mini-message.assistant > div {
+  border-top-left-radius: 4px;
+
+  background: var(--mini-assistant-message);
+}
+
+.mini-message.user > div {
+  border-top-right-radius: 4px;
+
+  border-color: rgba(38, 182, 204, 0.16);
+
+  background: var(--mini-user-message);
+}
+
+/* Conteúdo formatado */
+
+.mini-message > div p {
+  margin: 0 0 8px;
+}
+
+.mini-message > div p:last-child {
+  margin-bottom: 0;
+}
+
+.mini-message > div ul,
+.mini-message > div ol {
+  padding-left: 20px;
+  margin: 7px 0;
+}
+
+.mini-message > div pre {
+  max-width: 100%;
+  padding: 10px;
+
+  overflow-x: auto;
+
+  border-radius: 9px;
+
+  background: rgba(5, 32, 50, 0.08);
+}
+
+.mini-message > div code {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+/* ==========================================
+   INDICADOR DE PENSAMENTO
+========================================== */
+
+.mini-thinking {
+  align-self: flex-start;
+
+  padding: 9px 12px;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 12px;
+
+  color: var(--mini-muted);
+  background: var(--mini-assistant-message);
+
+  font-size: 11px;
+
+  animation: mini-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes mini-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   CAMPO DE MENSAGEM
+========================================== */
+
+.mini-chat-composer {
+  display: flex;
+  align-items: flex-end;
+
+  flex: 0 0 auto;
+
+  gap: 9px;
+
+  padding: 8px;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 16px;
+
+  background: var(--mini-surface);
+
+  box-shadow: var(--mini-shadow);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.mini-chat-composer:focus-within {
+  border-color: var(--mini-primary);
+
+  box-shadow:
+    0 0 0 3px rgba(8, 127, 163, 0.10),
+    var(--mini-shadow);
+}
+
+.mini-chat-composer textarea {
+  display: block;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 35px;
+  max-height: 110px;
+
+  padding: 9px 8px;
+
+  resize: none;
+
+  border: 0;
+  outline: none;
+
+  color: var(--mini-text);
+  background: transparent;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.mini-chat-composer textarea::placeholder {
+  color: var(--mini-muted);
+}
+
+.mini-chat-composer textarea:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mini-chat-composer button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex: 0 0 38px;
+
+  border: 0;
+  border-radius: 12px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #087fa3,
+    #16a9c0
+  );
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(8, 127, 163, 0.18);
+
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.mini-chat-composer button:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.mini-chat-composer button:active:not(:disabled) {
+  transform: scale(0.93);
+}
+
+.mini-chat-composer button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ==========================================
+   ÁREA DO MODO VOZ
+========================================== */
+
+.mini-voice {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  flex: 1;
+  min-height: 0;
+
+  padding: 14px 18px 18px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--mini-primary) transparent;
+}
+
+/* ==========================================
+   ORBE CENTRAL
+========================================== */
+
+.mini-voice-orb {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 150px;
+  height: 150px;
+
+  margin: 10px 0 18px;
+
+  border: 1px solid rgba(38, 182, 204, 0.30);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      rgba(80, 214, 228, 0.7),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 65%,
+      #087fa3,
+      #0a3451 78%
+    );
+
+  box-shadow:
+    0 0 0 9px rgba(38, 182, 204, 0.06),
+    0 0 0 20px rgba(38, 182, 204, 0.035),
+    0 15px 40px rgba(8, 70, 100, 0.25);
+
+  animation: mini-orb-float 5s ease-in-out infinite;
+}
+
+.mini-voice-orb::before,
+.mini-voice-orb::after {
+  content: "";
+
+  position: absolute;
+
+  inset: -11px;
+
+  border: 1px solid rgba(38, 182, 204, 0.32);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.mini-voice-orb::before {
+  animation: mini-orb-ring 4s ease-out infinite;
+}
+
+.mini-voice-orb::after {
+  animation: mini-orb-ring 4s ease-out 2s infinite;
+}
+
+.mini-voice-orb > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+.mini-voice-orb > span img {
+  display: block;
+
+  width: 48%;
+  height: 48%;
+
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+
+  transition: transform 0.4s ease;
+}
+
+@keyframes mini-orb-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-5px) scale(1.025);
+  }
+}
+
+@keyframes mini-orb-ring {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+/* ==========================================
+   ESTADOS DO ORBE
+========================================== */
+
+.mini-voice-orb.listening {
+  box-shadow:
+    0 0 0 9px rgba(38, 182, 204, 0.10),
+    0 0 0 20px rgba(38, 182, 204, 0.06),
+    0 0 38px rgba(38, 182, 204, 0.35);
+
+  animation: mini-listening 1.4s ease-in-out infinite;
+}
+
+@keyframes mini-listening {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 9px rgba(38, 182, 204, 0.08),
+      0 0 0 20px rgba(38, 182, 204, 0.035),
+      0 0 25px rgba(38, 182, 204, 0.2);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 13px rgba(38, 182, 204, 0.12),
+      0 0 0 27px rgba(38, 182, 204, 0.06),
+      0 0 48px rgba(38, 182, 204, 0.42);
+  }
+}
+
+.mini-voice-orb.speaking {
+  box-shadow:
+    0 0 0 10px rgba(38, 182, 204, 0.10),
+    0 0 0 23px rgba(38, 182, 204, 0.06),
+    0 0 48px rgba(38, 182, 204, 0.40);
+
+  animation: mini-speaking 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes mini-speaking {
+  from {
+    transform: scale(0.97);
+  }
+
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.mini-voice-orb.thinking {
+  animation: mini-thinking-orb 1.8s ease-in-out infinite;
+}
+
+@keyframes mini-thinking-orb {
+  0%,
+  100% {
+    filter: brightness(0.95);
+  }
+
+  50% {
+    filter: brightness(1.2);
+  }
+}
+
+/* ==========================================
+   STATUS DA VOZ
+========================================== */
+
+.mini-voice-status {
+  display: block;
+
+  max-width: 100%;
+
+  margin-bottom: 9px;
+
+  color: var(--mini-text);
+
+  font-size: 16px;
+  font-weight: 750;
+
+  text-align: center;
+}
+
+.mini-voice-caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 320px;
+
+  min-height: 66px;
+  max-height: 120px;
+
+  margin-bottom: 14px;
+  padding: 12px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 14px;
+
+  color: var(--mini-text);
+  background: var(--mini-surface);
+
+  font-size: 12px;
+  line-height: 1.55;
+
+  text-align: center;
+
+  box-shadow: 0 5px 18px rgba(7, 45, 69, 0.045);
+}
+
+.mini-voice-caption p {
+  margin: 0;
+  color: var(--mini-muted);
+}
+
+/* ==========================================
+   ERROS DA VOZ
+========================================== */
+
+.mini-voice-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  gap: 10px;
+
+  margin-bottom: 13px;
+  padding: 10px 12px;
+
+  border: 1px solid rgba(217, 75, 89, 0.24);
+  border-radius: 11px;
+
+  color: var(--mini-danger);
+  background: rgba(217, 75, 89, 0.08);
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mini-voice-error span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mini-voice-error button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 25px;
+  height: 25px;
+
+  flex: 0 0 25px;
+
+  border: 0;
+  border-radius: 7px;
+
+  color: inherit;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.mini-voice-error button:hover {
+  background: rgba(217, 75, 89, 0.12);
+}
+
+/* ==========================================
+   CONTROLES DA VOZ
+========================================== */
+
+.mini-voice-controls {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+
+  width: 100%;
+
+  gap: 10px;
+
+  margin-top: 2px;
+}
+
+.mini-voice-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 75px;
+  min-height: 76px;
+
+  flex: 1;
+
+  gap: 8px;
+
+  padding: 10px 7px;
+
+  border: 1px solid var(--mini-border);
+  border-radius: 15px;
+
+  color: var(--mini-muted);
+  background: var(--mini-surface);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.22s ease,
+    color 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.mini-voice-control > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  border-radius: 11px;
+
+  color: var(--mini-primary);
+
+  background: rgba(38, 182, 204, 0.12);
+
+  transition:
+    background 0.22s ease,
+    color 0.22s ease;
+}
+
+.mini-voice-control small {
+  display: block;
+
+  color: inherit;
+
+  font-size: 10px;
+  font-weight: 650;
+
+  text-align: center;
+  line-height: 1.3;
+}
+
+.mini-voice-control:hover:not(:disabled) {
+  color: var(--mini-primary);
+
+  border-color: rgba(8, 127, 163, 0.35);
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 7px 16px rgba(8, 127, 163, 0.09);
+}
+
+.mini-voice-control.enabled {
+  color: var(--mini-primary);
+
+  border-color: rgba(8, 127, 163, 0.3);
+
+  background: rgba(38, 182, 204, 0.08);
+}
+
+.mini-voice-control.enabled > span {
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #087fa3,
+    #24bad1
+  );
+}
+
+.mini-voice-control.stop {
+  color: var(--mini-danger);
+
+  border-color: rgba(217, 75, 89, 0.22);
+}
+
+.mini-voice-control.stop > span {
+  color: #ffffff;
+  background: var(--mini-danger);
+}
+
+.mini-voice-control.stop:hover:not(:disabled) {
+  color: var(--mini-danger);
+
+  border-color: var(--mini-danger);
+}
+
+.mini-voice-control:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ==========================================
+   TEXTO INFERIOR
+========================================== */
+
+.mini-voice-hint {
+  margin: 17px 0 0;
+
+  color: var(--mini-muted);
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* ==========================================
+   FOCO E ACESSIBILIDADE
+========================================== */
+
+.frigate-mini-player button:focus-visible,
+.frigate-mini-player textarea:focus-visible {
+  outline: 2px solid var(--mini-accent);
+  outline-offset: 3px;
+}
+
+.frigate-mini-player button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================
+   TRANSIÇÕES
+========================================== */
+
+.mini-chat,
+.mini-voice {
+  animation: mini-fade-up 0.28s ease both;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 360px) {
+  .mini-player-header {
+    min-height: 68px;
+    padding: 10px 12px;
+  }
+
+  .mini-player-anchor {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .mini-player-tabs {
+    margin-left: 11px;
+    margin-right: 11px;
+  }
+
+  .mini-chat {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .mini-voice {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .mini-voice-orb {
+    width: 125px;
+    height: 125px;
+  }
+
+  .mini-voice-control {
+    min-width: 0;
+    padding: 8px 4px;
+  }
+
+  .mini-voice-control small {
+    font-size: 9px;
+  }
+}
+
+/* ==========================================
+   MOVIMENTO REDUZIDO
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .frigate-mini-player *,
+  .frigate-mini-player *::before,
+  .frigate-mini-player *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ==========================================
+   FRIGATE - MINI PLAYER COMPACTO
+   Layout e camadas reorganizados
+========================================== */
+
+.frigate-mini-player {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+/* Camada de fundo */
+
+.frigate-mini-player::before,
+.frigate-mini-player::after {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Conteúdo acima das ondas */
+
+.frigate-mini-player > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cabeçalho */
+
+.frigate-mini-player .mini-player-header {
+  flex: 0 0 58px;
+  min-height: 58px;
+  padding: 8px 12px;
+}
+
+.frigate-mini-player .mini-player-anchor {
+  width: 36px;
+  height: 36px;
+  flex-basis: 36px;
+  border-radius: 11px;
+}
+
+.frigate-mini-player .mini-player-brand {
+  gap: 9px;
+}
+
+.frigate-mini-player .mini-player-brand strong {
+  font-size: 12px;
+}
+
+.frigate-mini-player .mini-player-brand small {
+  font-size: 10px;
+}
+
+.frigate-mini-player .mini-player-expand {
+  width: 33px;
+  height: 33px;
+  flex-basis: 33px;
+}
+
+/* Navegação */
+
+.frigate-mini-player .mini-player-tabs {
+  flex: 0 0 auto;
+  gap: 5px;
+  margin: 7px 11px 8px;
+  padding: 4px;
+}
+
+.frigate-mini-player .mini-player-tabs button {
+  min-height: 32px;
+  gap: 6px;
+  font-size: 11px;
+}
+
+/* Estrutura do chat */
+
+.frigate-mini-player .mini-chat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 0 10px 9px;
+
+  overflow: hidden;
+  background: transparent !important;
+}
+
+/* Área independente de rolagem */
+
+.frigate-mini-player .mini-chat-messages {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  gap: 8px;
+  padding: 7px 3px 10px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  background: transparent !important;
+}
+
+/* Mensagens */
+
+.frigate-mini-player .mini-message,
+.frigate-mini-player .mini-thinking {
+  flex: 0 0 auto;
+}
+
+.frigate-mini-player .mini-message {
+  max-width: 94%;
+  gap: 4px;
+}
+
+.frigate-mini-player .mini-message > span {
+  font-size: 9px;
+}
+
+.frigate-mini-player .mini-message > div {
+  padding: 8px 10px;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Boas-vindas */
+
+.frigate-mini-player .mini-chat-welcome {
+  min-height: 0;
+  padding: 12px;
+}
+
+.frigate-mini-player .mini-chat-welcome-icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 12px;
+}
+
+/* Campo de mensagem fixo */
+
+.frigate-mini-player .mini-chat-composer {
+  position: relative;
+  z-index: 2;
+
+  flex: 0 0 auto;
+
+  gap: 7px;
+  margin-top: 6px;
+  padding: 6px;
+}
+
+.frigate-mini-player .mini-chat-composer textarea {
+  min-height: 31px;
+  max-height: 68px;
+  padding: 7px 6px;
+  font-size: 11px;
+}
+
+.frigate-mini-player .mini-chat-composer button {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+
+/* Modo voz */
+
+.frigate-mini-player .mini-voice {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+
+  padding: 8px 12px 12px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+  background: transparent !important;
+}
+
+/* Orbe */
+
+.frigate-mini-player .mini-voice-orb {
+  width: 108px;
+  height: 108px;
+  margin: 5px 0 13px;
+}
+
+.frigate-mini-player .mini-voice-orb::before,
+.frigate-mini-player .mini-voice-orb::after {
+  inset: -8px;
+}
+
+/* Status e legenda */
+
+.frigate-mini-player .mini-voice-status {
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+.frigate-mini-player .mini-voice-caption {
+  min-height: 54px;
+  max-height: 85px;
+  margin-bottom: 10px;
+  padding: 9px;
+  font-size: 11px;
+}
+
+/* Controles de voz */
+
+.frigate-mini-player .mini-voice-controls {
+  flex: 0 0 auto;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.frigate-mini-player .mini-voice-control {
+  min-width: 0;
+  min-height: 63px;
+  gap: 6px;
+  padding: 7px 5px;
+}
+
+.frigate-mini-player .mini-voice-control > span {
+  width: 29px;
+  height: 29px;
+}
+
+.frigate-mini-player .mini-voice-control small {
+  font-size: 9px;
+}
+
+.frigate-mini-player .mini-voice-hint {
+  margin-top: 10px;
+  font-size: 9px;
+}
+
+/* Responsividade */
+
+@media (max-width: 360px) {
+  .frigate-mini-player .mini-player-header {
+    padding: 7px 10px;
+  }
+
+  .frigate-mini-player .mini-chat {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .frigate-mini-player .mini-voice {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .frigate-mini-player .mini-voice-orb {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+
+/* ==========================================
+   CONTÊINER EXTERNO DO MINI PLAYER
+========================================== */
+
+.mini-player-root {
+  position: fixed !important;
+
+  inset: 0 !important;
+
+  display: block !important;
+
+  width: 100vw !important;
+  height: 100vh !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: hidden !important;
+
+  background: transparent !important;
+}
+
+.mini-player-root > .frigate-mini-player {
+  display: flex;
+
+  width: 100%;
+  height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin: 0;
+  padding: 0;
+}
